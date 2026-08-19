@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AuraCycle - Track Your Cycle</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background: #05070d;
+
+            color: white;
+
+            font-family: Arial, sans-serif;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 75px;
+
+            padding: 0 7%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ff4f9a;
+
+            text-shadow:
+                0 0 15px #ff4f9a;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #8d96ae;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #ff72b0;
+        }
+
+
+        /* MAIN */
+
+        .container {
+            width: 90%;
+
+            max-width: 900px;
+
+            margin: 70px auto;
+        }
+
+        .heading {
+            text-align: center;
+
+            margin-bottom: 45px;
+        }
+
+        .label {
+            color: #ff4f9a;
+
+            font-size: 12px;
+
+            letter-spacing: 3px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 48px;
+
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            background:
+                linear-gradient(135deg,
+                    #ff4f9a,
+                    #c83dff);
+
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            color: transparent;
+        }
+
+        .heading p {
+            color: #8d96ae;
+
+            line-height: 1.7;
+        }
+
+
+        /* FORM CARD */
+
+        .tracker-card {
+            padding: 35px;
+
+            background:
+                linear-gradient(145deg,
+                    #111827,
+                    #0b1019);
+
+            border:
+                1px solid rgba(255, 79, 154, 0.2);
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .tracker-card h2 {
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #c5cad8;
+
+            font-size: 14px;
+
+            margin-bottom: 8px;
+        }
+
+        input,
+        select {
+            padding: 14px;
+
+            border-radius: 12px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.1);
+
+            background: #080d16;
+
+            color: white;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #ff4f9a;
+
+            box-shadow:
+                0 0 12px rgba(255, 79, 154, 0.15);
+        }
+
+        select option {
+            background: #111827;
+        }
+
+        .track-button {
+            width: 100%;
+
+            margin-top: 30px;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(135deg,
+                    #ff4f9a,
+                    #c83dff);
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 25px rgba(255, 79, 154, 0.35);
+
+            transition: 0.3s;
+        }
+
+        .track-button:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 0 35px rgba(255, 79, 154, 0.6);
+        }
+
+
+        /* RESULT */
+
+        .result {
+            display: none;
+
+            margin-top: 30px;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255, 79, 154, 0.07);
+
+            border:
+                1px solid rgba(255, 79, 154, 0.25);
+
+            text-align: center;
+        }
+
+        .result h3 {
+            color: #ff72b0;
+
+            margin-bottom: 15px;
+        }
+
+        .result p {
+            color: #aeb6c8;
+
+            line-height: 1.7;
+        }
+
+        .result strong {
+            color: white;
+        }
+
+
+        @media(max-width: 650px) {
+
+            nav {
+                display: none;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .tracker-card {
+                padding: 25px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span>●</span> AuraCycle
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="features.html">
+                Features
+            </a>
+
+            <a href="how-it-works.html">
+                How It Works
+            </a>
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="container">
+
+
+        <div class="heading">
+
+            <div class="label">
+                SMART CYCLE TRACKING
+            </div>
+
+            <h1>
+                Track Your
+                <span>Cycle</span>
+            </h1>
+
+            <p>
+                Record your cycle information and
+                understand your menstrual pattern.
+            </p>
+
+        </div>
+
+
+        <!-- TRACKER -->
+
+        <div class="tracker-card">
+
+            <h2>
+                🌸 Cycle Information
+            </h2>
+
+
+            <form id="cycleForm">
+
+
+                <div class="form-grid">
+
+
+                    <div class="field">
+
+                        <label>
+                            Period Start Date
+                        </label>
+
+                        <input type="date" id="startDate" required>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Period End Date
+                        </label>
+
+                        <input type="date" id="endDate" required>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Average Cycle Length
+                        </label>
+
+                        <select id="cycleLength">
+
+                            <option value="">
+                                Select
+                            </option>
+
+                            <option value="21">
+                                21 days
+                            </option>
+
+                            <option value="24">
+                                24 days
+                            </option>
+
+                            <option value="26">
+                                26 days
+                            </option>
+
+                            <option value="28">
+                                28 days
+                            </option>
+
+                            <option value="30">
+                                30 days
+                            </option>
+
+                            <option value="32">
+                                32 days
+                            </option>
+
+                            <option value="35">
+                                35 days
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Flow Intensity
+                        </label>
+
+                        <select id="flow">
+
+                            <option value="">
+                                Select
+                            </option>
+
+                            <option value="Light">
+                                Light
+                            </option>
+
+                            <option value="Medium">
+                                Medium
+                            </option>
+
+                            <option value="Heavy">
+                                Heavy
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="field full">
+
+                        <label>
+                            Main Symptoms
+                        </label>
+
+                        <select id="symptom">
+
+                            <option value="">
+                                Select a symptom
+                            </option>
+
+                            <option value="Cramps">
+                                Cramps
+                            </option>
+
+                            <option value="Acne">
+                                Acne
+                            </option>
+
+                            <option value="Mood Changes">
+                                Mood Changes
+                            </option>
+
+                            <option value="Fatigue">
+                                Fatigue
+                            </option>
+
+                            <option value="Headache">
+                                Headache
+                            </option>
+
+                            <option value="None">
+                                None
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+                <button type="submit" class="track-button">
+
+                    Save Cycle Information 💗
+
+                </button>
+
+
+            </form>
+
+
+            <!-- RESULT -->
+
+            <div class="result" id="result">
+
+                <h3>
+                    Cycle Information Saved ✨
+                </h3>
+
+                <p id="resultText"></p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const cycleForm =
+            document.getElementById("cycleForm");
+
+        cycleForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                const startDate =
+                    document.getElementById("startDate").value;
+
+                const endDate =
+                    document.getElementById("endDate").value;
+
+                const cycleLength =
+                    document.getElementById("cycleLength").value;
+
+                const flow =
+                    document.getElementById("flow").value;
+
+                const symptom =
+                    document.getElementById("symptom").value;
+
+
+                if (
+                    !startDate ||
+                    !endDate ||
+                    !cycleLength ||
+                    !flow ||
+                    !symptom
+                ) {
+
+                    alert(
+                        "Please fill all the information."
+                    );
+
+                    return;
+
+                }
+
+
+                const result =
+                    document.getElementById("result");
+
+                const resultText =
+                    document.getElementById("resultText");
+
+
+                resultText.innerHTML =
+
+                    "Period: <strong>" +
+                    startDate +
+                    "</strong> to <strong>" +
+                    endDate +
+                    "</strong><br><br>" +
+
+                    "Cycle Length: <strong>" +
+                    cycleLength +
+                    " days</strong><br>" +
+
+                    "Flow: <strong>" +
+                    flow +
+                    "</strong><br>" +
+
+                    "Main Symptom: <strong>" +
+                    symptom +
+                    "</strong>";
+
+
+                result.style.display = "block";
+
+
+                // Scroll to result
+
+                result.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

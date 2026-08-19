@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AuraCycle - Find a Doctor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #05070d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            height: 75px;
+            padding: 0 7%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ff4f9a;
+
+            text-shadow:
+                0 0 15px #ff4f9a;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #8d96ae;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #ff72b0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+
+            margin: 70px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .label {
+            color: #ff4f9a;
+
+            font-size: 12px;
+
+            letter-spacing: 3px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            background:
+                linear-gradient(135deg,
+                    #ff4f9a,
+                    #c83dff);
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .heading p {
+            color: #8d96ae;
+            line-height: 1.7;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+
+            margin-bottom: 35px;
+        }
+
+        .search-box input {
+            flex: 1;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.1);
+
+            background: #111725;
+
+            color: white;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            border-color: #ff4f9a;
+        }
+
+        .search-box button {
+            padding: 0 25px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(135deg,
+                    #ff4f9a,
+                    #c83dff);
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        /* FILTERS */
+
+        .filters {
+            display: flex;
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 30px;
+        }
+
+        .filter {
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            background: #111725;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.1);
+
+            color: #aeb6c8;
+
+            cursor: pointer;
+        }
+
+        .filter:hover,
+        .filter.active {
+            background: #ff4f9a;
+
+            color: white;
+
+            border-color: #ff4f9a;
+        }
+
+        /* DOCTOR CARDS */
+
+        .doctors {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+        .doctor-card {
+            padding: 25px;
+
+            background:
+                linear-gradient(145deg,
+                    #111827,
+                    #0b1019);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 20px;
+
+            transition: 0.3s;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-6px);
+
+            border-color:
+                rgba(255, 79, 154, 0.4);
+
+            box-shadow:
+                0 15px 40px rgba(255, 79, 154, 0.1);
+        }
+
+        .doctor-icon {
+            width: 65px;
+            height: 65px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 79, 154, 0.12);
+
+            color: #ff72b0;
+
+            font-size: 30px;
+
+            margin-bottom: 18px;
+        }
+
+        .doctor-card h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .speciality {
+            color: #ff72b0;
+
+            font-size: 13px;
+
+            margin-bottom: 15px;
+        }
+
+        .doctor-card p {
+            color: #8d96ae;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            margin-bottom: 20px;
+        }
+
+        .consult {
+            width: 100%;
+
+            padding: 12px;
+
+            border-radius: 25px;
+
+            border:
+                1px solid rgba(255, 79, 154, 0.4);
+
+            background: transparent;
+
+            color: #ff72b0;
+
+            cursor: pointer;
+        }
+
+        .consult:hover {
+            background: #ff4f9a;
+            color: white;
+        }
+
+        .back {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 50px;
+
+            color: #69738a;
+
+            text-decoration: none;
+        }
+
+        @media(max-width: 800px) {
+
+            .doctors {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                display: none;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span>●</span> AuraCycle
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="features.html">
+                Features
+            </a>
+
+            <a href="how-it-works.html">
+                How It Works
+            </a>
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <section class="heading">
+
+            <div class="label">
+                AURACYCLE CARE
+            </div>
+
+            <h1>
+                Find a
+                <span>Doctor</span>
+            </h1>
+
+            <p>
+                Find the right healthcare professional
+                for your health needs.
+            </p>
+
+        </section>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input type="text" id="searchInput" placeholder="Search doctor or speciality...">
+
+            <button onclick="searchDoctors()">
+                Search
+            </button>
+
+        </div>
+
+
+        <!-- FILTERS -->
+
+        <div class="filters">
+
+            <button class="filter active" onclick="filterDoctors('all', this)">
+                All
+            </button>
+
+            <button class="filter" onclick="filterDoctors('Gynecologist', this)">
+                Gynecologist
+            </button>
+
+            <button class="filter" onclick="filterDoctors('Physician', this)">
+                General Physician
+            </button>
+
+            <button class="filter" onclick="filterDoctors('Nutritionist', this)">
+                Nutritionist
+            </button>
+
+            <button class="filter" onclick="filterDoctors('Endocrinologist', this)">
+                Endocrinologist
+            </button>
+
+        </div>
+
+
+        <!-- DOCTORS -->
+
+        <div class="doctors">
+
+
+            <div class="doctor-card" data-speciality="Gynecologist">
+
+                <div class="doctor-icon">
+                    👩‍⚕️
+                </div>
+
+                <h2>
+                    Women's Health Specialist
+                </h2>
+
+                <div class="speciality">
+                    Gynecologist
+                </div>
+
+                <p>
+                    Consultation for menstrual health,
+                    reproductive health and women's
+                    wellness concerns.
+                </p>
+
+                <button class="consult" onclick="consultDoctor('Gynecologist')">
+
+                    Consult Doctor
+
+                </button>
+
+            </div>
+
+
+            <div class="doctor-card" data-speciality="Physician">
+
+                <div class="doctor-icon">
+                    🩺
+                </div>
+
+                <h2>
+                    General Physician
+                </h2>
+
+                <div class="speciality">
+                    General Physician
+                </div>
+
+                <p>
+                    General health consultation and
+                    guidance for common health concerns.
+                </p>
+
+                <button class="consult" onclick="consultDoctor('General Physician')">
+
+                    Consult Doctor
+
+                </button>
+
+            </div>
+
+
+            <div class="doctor-card" data-speciality="Nutritionist">
+
+                <div class="doctor-icon">
+                    🥗
+                </div>
+
+                <h2>
+                    Women's Nutrition
+                </h2>
+
+                <div class="speciality">
+                    Nutritionist
+                </div>
+
+                <p>
+                    Nutrition guidance related to
+                    healthy lifestyle and wellness.
+                </p>
+
+                <button class="consult" onclick="consultDoctor('Nutritionist')">
+
+                    Consult Doctor
+
+                </button>
+
+            </div>
+
+
+            <div class="doctor-card" data-speciality="Endocrinologist">
+
+                <div class="doctor-icon">
+                    🔬
+                </div>
+
+                <h2>
+                    Hormonal Health Specialist
+                </h2>
+
+                <div class="speciality">
+                    Endocrinologist
+                </div>
+
+                <p>
+                    Specialist care for hormonal and
+                    metabolic health concerns.
+                </p>
+
+                <button class="consult" onclick="consultDoctor('Endocrinologist')">
+
+                    Consult Doctor
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+        <a href="index.html" class="back">
+            ← Back to AuraCycle
+        </a>
+
+
+    </main>
+
+
+    <script>
+
+        function consultDoctor(type) {
+
+            alert(
+                "💗 AuraCycle Doctor Connect\n\n" +
+                "You selected: " + type +
+                "\n\n" +
+                "Doctor consultation and appointment booking " +
+                "will be connected in the next phase."
+            );
+
+        }
+
+
+        function filterDoctors(type, button) {
+
+            const cards =
+                document.querySelectorAll(".doctor-card");
+
+            const filters =
+                document.querySelectorAll(".filter");
+
+
+            filters.forEach(function (item) {
+
+                item.classList.remove("active");
+
+            });
+
+
+            button.classList.add("active");
+
+
+            cards.forEach(function (card) {
+
+                if (
+                    type === "all" ||
+                    card.dataset.speciality === type
+                ) {
+
+                    card.style.display = "block";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+
+        function searchDoctors() {
+
+            const search =
+                document
+                    .getElementById("searchInput")
+                    .value
+                    .toLowerCase();
+
+            const cards =
+                document.querySelectorAll(".doctor-card");
+
+
+            cards.forEach(function (card) {
+
+                const text =
+                    card.innerText.toLowerCase();
+
+                if (text.includes(search)) {
+
+                    card.style.display = "block";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

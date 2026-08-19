@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AuraCycle - Aura AI</title>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            min-height: 100vh;
+
+            background:
+                radial-gradient(circle at 50% 20%,
+                    rgba(255, 79, 154, 0.08),
+                    transparent 35%),
+                #05070d;
+
+            color: white;
+
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            height: 75px;
+
+            padding: 0 7%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            background:
+                rgba(5, 7, 13, 0.95);
+
+        }
+
+
+        .logo {
+
+            font-size: 23px;
+
+            font-weight: bold;
+
+        }
+
+
+        .logo span {
+
+            color: #ff4f9a;
+
+            text-shadow:
+                0 0 12px #ff4f9a,
+                0 0 25px rgba(255, 79, 154, 0.5);
+
+        }
+
+
+        nav {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+        }
+
+
+        nav a {
+
+            color: #8d96ae;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+
+        }
+
+
+        nav a:hover {
+
+            color: #ff72b0;
+
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+
+            width: 90%;
+
+            max-width: 900px;
+
+            margin: 40px auto 60px;
+
+        }
+
+
+        .heading {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .label {
+
+            color: #ff4f9a;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        h1 {
+
+            font-size: 42px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        h1 span {
+
+            background:
+                linear-gradient(135deg,
+                    #ff4f9a,
+                    #c83dff);
+
+            -webkit-background-clip: text;
+
+            color: transparent;
+
+            text-shadow:
+                0 0 25px rgba(255, 79, 154, 0.15);
+
+        }
+
+
+        .heading p {
+
+            color: #8d96ae;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================
+           CHAT CARD
+        ========================= */
+
+        .chat-card {
+
+            height: 650px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            background:
+                linear-gradient(145deg,
+                    #101622,
+                    #090d15);
+
+            border:
+                1px solid rgba(255, 79, 154, 0.18);
+
+            border-radius: 25px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 25px 80px rgba(0, 0, 0, 0.45),
+
+                0 0 45px rgba(255, 79, 154, 0.05);
+
+        }
+
+
+        /* =========================
+           CHAT HEADER
+        ========================= */
+
+        .chat-header {
+
+            padding: 18px 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.07);
+
+            background:
+                rgba(255, 255, 255, 0.015);
+
+        }
+
+
+        .ai-profile {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+        }
+
+
+        .ai-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(135deg,
+                    #ff4f9a,
+                    #c83dff);
+
+            font-size: 21px;
+
+            box-shadow:
+                0 0 20px rgba(255, 79, 154, 0.4);
+
+        }
+
+
+        .ai-name {
+
+            font-weight: bold;
+
+            font-size: 15px;
+
+        }
+
+
+        .online {
+
+            color: #6ee7a8;
+
+            font-size: 11px;
+
+            margin-top: 4px;
+
+        }
+
+
+        .clear-btn {
+
+            border: none;
+
+            background: transparent;
+
+            color: #69738a;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+        }
+
+
+        .clear-btn:hover {
+
+            color: #ff72b0;
+
+        }
+
+
+        /* =========================
+           CHAT AREA
+        ========================= */
+
+        .chat-messages {
+
+            flex: 1;
+
+            padding: 25px;
+
+            overflow-y: auto;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+
+        }
+
+
+        .message-row {
+
+            display: flex;
+
+            width: 100%;
+
+        }
+
+
+        .message-row.ai {
+
+            justify-content: flex-start;
+
+        }
+
+
+        .message-row.user {
+
+            justify-content: flex-end;
+
+        }
+
+
+        .message {
+
+            max-width: 72%;
+
+            padding: 14px 17px;
+
+            border-radius: 18px;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+        }
+
+
+        .message.ai {
+
+            background:
+                rgba(255, 255, 255, 0.055);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.07);
+
+            border-bottom-left-radius: 5px;
+
+            color: #d9deea;
+
+        }
+
+
+        .message.user {
+
+            background:
+                linear-gradient(135deg,
+                    #ff4f9a,
+                    #c83dff);
+
+            border-bottom-right-radius: 5px;
+
+            color: white;
+
+            box-shadow:
+                0 5px 20px rgba(255, 79, 154, 0.15);
+
+        }
+
+
+        .message strong {
+
+            color: #ff72b0;
+
+        }
+
+
+        .time {
+
+            display: block;
+
+            margin-top: 6px;
+
+            font-size: 9px;
+
+            opacity: 0.55;
+
+        }
+
+
+        /* =========================
+           TYPING INDICATOR
+        ========================= */
+
+        .typing {
+
+            display: none;
+
+            width: fit-content;
+
+            padding: 12px 17px;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            border-radius: 18px;
+
+            border-bottom-left-radius: 5px;
+
+        }
+
+
+        .typing span {
+
+            display: inline-block;
+
+            width: 6px;
+
+            height: 6px;
+
+            margin: 0 2px;
+
+            border-radius: 50%;
+
+            background: #ff72b0;
+
+            animation: typing 1s infinite;
+
+        }
+
+
+        .typing span:nth-child(2) {
+
+            animation-delay: 0.15s;
+
+        }
+
+
+        .typing span:nth-child(3) {
+
+            animation-delay: 0.3s;
+
+        }
+
+
+        @keyframes typing {
+
+            0%,
+            60%,
+            100% {
+
+                transform: translateY(0);
+
+                opacity: 0.4;
+
+            }
+
+            30% {
+
+                transform: translateY(-5px);
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+        /* =========================
+           SUGGESTIONS
+        ========================= */
+
+        .suggestions {
+
+            padding: 0 22px 15px;
+
+            display: flex;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .suggestion {
+
+            padding: 8px 12px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255, 79, 154, 0.06);
+
+            border:
+                1px solid rgba(255, 79, 154, 0.2);
+
+            color: #c7ccda;
+
+            font-size: 11px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+
+        .suggestion:hover {
+
+            background:
+                rgba(255, 79, 154, 0.15);
+
+            border-color: #ff4f9a;
+
+            color: white;
+
+        }
+
+
+        /* =========================
+           INPUT
+        ========================= */
+
+        .input-area {
+
+            padding: 16px 20px;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.07);
+
+        }
+
+
+        .input-box {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 6px 7px 6px 17px;
+
+            background: #080d16;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.1);
+
+            border-radius: 30px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .input-box:focus-within {
+
+            border-color: #ff4f9a;
+
+            box-shadow:
+                0 0 18px rgba(255, 79, 154, 0.1);
+
+        }
+
+
+        #userInput {
+
+            flex: 1;
+
+            border: none;
+
+            outline: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 14px;
+
+        }
+
+
+        #userInput::placeholder {
+
+            color: #59647a;
+
+        }
+
+
+        #sendBtn {
+
+            width: 40px;
+
+            height: 40px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(135deg,
+                    #ff4f9a,
+                    #c83dff);
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 15px rgba(255, 79, 154, 0.3);
+
+            transition: 0.3s;
+
+        }
+
+
+        #sendBtn:hover {
+
+            transform: scale(1.07);
+
+            box-shadow:
+                0 0 25px rgba(255, 79, 154, 0.55);
+
+        }
+
+
+        .disclaimer {
+
+            text-align: center;
+
+            color: #4f596e;
+
+            font-size: 9px;
+
+            margin-top: 8px;
+
+        }
+
+
+        @media(max-width: 700px) {
+
+            nav a {
+
+                display: none;
+
+            }
+
+            .main {
+
+                width: 94%;
+
+                margin-top: 25px;
+
+            }
+
+            h1 {
+
+                font-size: 34px;
+
+            }
+
+            .chat-card {
+
+                height: 650px;
+
+            }
+
+            .message {
+
+                max-width: 85%;
+
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <span>●</span> AuraCycle
+
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="features.html">
+                Features
+            </a>
+
+            <a href="cycle-tracker.html">
+                Track Cycle
+            </a>
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <section class="heading">
+
+            <div class="label">
+                AURACYCLE INTELLIGENCE
+            </div>
+
+            <h1>
+                Talk to
+                <span>Aura AI</span> ✨
+            </h1>
+
+            <p>
+                Your personal AI companion for
+                cycle and wellness information.
+            </p>
+
+        </section>
+
+
+
+        <!-- CHAT -->
+
+        <section class="chat-card">
+
+
+            <!-- HEADER -->
+
+            <div class="chat-header">
+
+                <div class="ai-profile">
+
+                    <div class="ai-icon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <div class="ai-name">
+                            Aura AI
+                        </div>
+
+                        <div class="online">
+                            ● Online
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button class="clear-btn" onclick="clearChat()">
+
+                    Clear chat
+
+                </button>
+
+            </div>
+
+
+
+            <!-- MESSAGES -->
+
+            <div class="chat-messages" id="chatMessages">
+
+
+                <!-- AI WELCOME -->
+
+                <div class="message-row ai">
+
+                    <div class="message ai">
+
+                        Hi! I'm <strong>Aura AI</strong> 💗
+
+                        <br><br>
+
+                        I'm here to help you understand
+                        your menstrual cycle, symptoms,
+                        wellness and general health
+                        information.
+
+                        <br><br>
+
+                        What would you like to know?
+
+                        <span class="time">
+                            Aura AI · now
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- TYPING -->
+
+            <div class="typing" id="typing">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+
+            <!-- SUGGESTIONS -->
+
+            <div class="suggestions">
+
+                <button class="suggestion" onclick="askSuggestion(
+                    'How does cycle tracking work?')">
+
+                    How does cycle tracking work?
+
+                </button>
+
+
+                <button class="suggestion" onclick="askSuggestion(
+                    'What can cause period cramps?')">
+
+                    What can cause period cramps?
+
+                </button>
+
+
+                <button class="suggestion" onclick="askSuggestion(
+                    'What is PCOD?')">
+
+                    What is PCOD?
+
+                </button>
+
+
+                <button class="suggestion" onclick="askSuggestion(
+                    'How can I track my symptoms?')">
+
+                    How can I track symptoms?
+
+                </button>
+
+            </div>
+
+
+
+            <!-- INPUT -->
+
+            <div class="input-area">
+
+                <div class="input-box">
+
+                    <input type="text" id="userInput" placeholder="Ask Aura AI..." autocomplete="off">
+
+                    <button id="sendBtn" onclick="sendMessage()">
+
+                        ➤
+
+                    </button>
+
+                </div>
+
+
+                <div class="disclaimer">
+
+                    Aura AI provides general information
+                    and is not a substitute for professional
+                    medical advice.
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+
+    <script>
+
+        const input =
+            document.getElementById("userInput");
+
+        const messages =
+            document.getElementById("chatMessages");
+
+        const typing =
+            document.getElementById("typing");
+
+
+
+        // =========================
+        // SEND MESSAGE
+        // =========================
+
+        function sendMessage() {
+
+            const text =
+                input.value.trim();
+
+
+            if (text === "") {
+
+                return;
+
+            }
+
+
+            addUserMessage(text);
+
+            input.value = "";
+
+            showTyping();
+
+
+            setTimeout(function () {
+
+                hideTyping();
+
+                addAIMessage(
+                    generateResponse(text)
+                );
+
+            }, 900);
+
+        }
+
+
+
+        // =========================
+        // ENTER KEY
+        // =========================
+
+        input.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (event.key === "Enter") {
+
+                    sendMessage();
+
+                }
+
+            }
+        );
+
+
+
+        // =========================
+        // USER MESSAGE
+        // =========================
+
+        function addUserMessage(text) {
+
+            const row =
+                document.createElement("div");
+
+            row.className =
+                "message-row user";
+
+
+            const message =
+                document.createElement("div");
+
+            message.className =
+                "message user";
+
+
+            message.innerHTML =
+                escapeHTML(text) +
+                '<span class="time">You · now</span>';
+
+
+            row.appendChild(message);
+
+            messages.appendChild(row);
+
+
+            scrollChat();
+
+        }
+
+
+
+        // =========================
+        // AI MESSAGE
+        // =========================
+
+        function addAIMessage(text) {
+
+            const row =
+                document.createElement("div");
+
+            row.className =
+                "message-row ai";
+
+
+            const message =
+                document.createElement("div");
+
+            message.className =
+                "message ai";
+
+
+            message.innerHTML =
+                text +
+                '<span class="time">Aura AI · now</span>';
+
+
+            row.appendChild(message);
+
+            messages.appendChild(row);
+
+
+            scrollChat();
+
+        }
+
+
+
+        // =========================
+        // SUGGESTION
+        // =========================
+
+        function askSuggestion(question) {
+
+            input.value = question;
+
+            sendMessage();
+
+        }
+
+
+
+        // =========================
+        // TYPING
+        // =========================
+
+        function showTyping() {
+
+            typing.style.display = "block";
+
+            messages.scrollTop =
+                messages.scrollHeight;
+
+        }
+
+
+        function hideTyping() {
+
+            typing.style.display = "none";
+
+        }
+
+
+
+        // =========================
+        // SCROLL
+        // =========================
+
+        function scrollChat() {
+
+            messages.scrollTop =
+                messages.scrollHeight;
+
+        }
+
+
+
+        // =========================
+        // DEMO AI RESPONSE
+        // =========================
+
+        function generateResponse(question) {
+
+            const q =
+                question.toLowerCase();
+
+
+            if (
+                q.includes("cramp") ||
+                q.includes("pain")
+            ) {
+
+                return `
+                    Period cramps can happen because
+                    the uterus contracts during
+                    menstruation.
+
+                    <br><br>
+
+                    Mild cramps can be common, but
+                    severe, persistent or unusual pain
+                    should be discussed with a
+                    qualified healthcare professional.
+                `;
+
+            }
+
+
+            if (
+                q.includes("pcod") ||
+                q.includes("pcos")
+            ) {
+
+                return `
+                    PCOS (Polycystic Ovary Syndrome)
+                    is a hormonal condition that can
+                    affect menstrual cycles, androgen
+                    levels and metabolism.
+
+                    <br><br>
+
+                    AuraCycle can help you record
+                    cycle and symptom patterns, but
+                    an actual diagnosis requires a
+                    healthcare professional.
+                `;
+
+            }
+
+
+            if (
+                q.includes("track") ||
+                q.includes("cycle")
+            ) {
+
+                return `
+                    You can track your cycle by
+                    recording your period start date,
+                    end date, cycle length, flow and
+                    symptoms.
+
+                    <br><br>
+
+                    Try our
+                    <strong>Track Your Cycle</strong>
+                    feature to record this information.
+                `;
+
+            }
+
+
+            if (
+                q.includes("symptom")
+            ) {
+
+                return `
+                    You can record symptoms such as
+                    cramps, fatigue, acne, headaches
+                    and mood changes.
+
+                    <br><br>
+
+                    Over time, your recorded data can
+                    help you identify patterns in your
+                    cycle.
+                `;
+
+            }
+
+
+            if (
+                q.includes("hello") ||
+                q.includes("hi") ||
+                q.includes("hey")
+            ) {
+
+                return `
+                    Hello! 💗
+
+                    <br><br>
+
+                    I'm Aura AI. You can ask me about
+                    cycle tracking, symptoms, PCOS/PCOD
+                    information or general wellness.
+                `;
+
+            }
+
+
+            return `
+                That's an interesting question. 💗
+
+                <br><br>
+
+                In the current frontend version,
+                I'm a demo AI assistant.
+
+                <br><br>
+
+                Soon, this chat box will be connected
+                to the AuraCycle backend and an actual
+                AI model for intelligent responses.
+            `;
+
+        }
+
+
+
+        // =========================
+        // CLEAR CHAT
+        // =========================
+
+        function clearChat() {
+
+            messages.innerHTML = `
+
+                <div class="message-row ai">
+
+                    <div class="message ai">
+
+                        Hi! I'm <strong>Aura AI</strong> 💗
+
+                        <br><br>
+
+                        Chat cleared. How can I help you?
+
+                        <span class="time">
+                            Aura AI · now
+                        </span>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        // =========================
+        // SECURITY
+        // =========================
+
+        function escapeHTML(text) {
+
+            const div =
+                document.createElement("div");
+
+            div.textContent = text;
+
+            return div.innerHTML;
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

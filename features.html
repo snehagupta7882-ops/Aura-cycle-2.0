@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AuraCycle - Features</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #05070d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            height: 75px;
+
+            padding: 0 7%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            background: #05070d;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ff4f9a;
+
+            text-shadow:
+                0 0 15px #ff4f9a;
+        }
+
+        nav {
+            display: flex;
+
+            gap: 25px;
+
+            align-items: center;
+        }
+
+        nav a {
+            color: #8d96ae;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #ff72b0;
+        }
+
+        .back {
+            padding: 9px 17px;
+
+            border: 1px solid rgba(255, 79, 154, 0.4);
+
+            border-radius: 20px;
+
+            color: #ff72b0;
+        }
+
+        .hero {
+            text-align: center;
+
+            padding: 90px 7% 60px;
+        }
+
+        .label {
+            color: #ff4f9a;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 55px;
+
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            background:
+                linear-gradient(135deg,
+                    #ff4f9a,
+                    #c83dff);
+
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 650px;
+
+            margin: auto;
+
+            color: #8d96ae;
+
+            line-height: 1.8;
+        }
+
+        .features {
+            max-width: 1100px;
+
+            margin: 30px auto 100px;
+
+            padding: 0 7%;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .card {
+            padding: 35px;
+
+            min-height: 330px;
+
+            background:
+                linear-gradient(145deg,
+                    #111827,
+                    #0b1019);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 22px;
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+
+            border-color:
+                rgba(255, 79, 154, 0.5);
+
+            box-shadow:
+                0 15px 45px rgba(255, 79, 154, 0.12);
+        }
+
+        .icon {
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 15px;
+
+            background:
+                rgba(255, 79, 154, 0.1);
+
+            color: #ff4f9a;
+
+            font-size: 25px;
+
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            font-size: 21px;
+
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #8d96ae;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+        }
+
+        .card button {
+            margin-top: 25px;
+
+            padding: 10px 18px;
+
+            border: 1px solid rgba(255, 79, 154, 0.4);
+
+            background: transparent;
+
+            color: #ff72b0;
+
+            border-radius: 20px;
+
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background: #ff4f9a;
+
+            color: white;
+        }
+
+        @media(max-width: 800px) {
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            nav a:not(.back) {
+                display: none;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span>●</span> AuraCycle
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="how-it-works.html">
+                How It Works
+            </a>
+
+            <a href="login.html" class="back">
+                Login
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="label">
+            AURACYCLE 2.0
+        </div>
+
+        <h1>
+            Powerful
+            <span>Health Features</span>
+        </h1>
+
+        <p>
+            AuraCycle combines cycle tracking,
+            symptom monitoring and intelligent
+            health insights in one platform.
+        </p>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+
+        <!-- FEATURE 1 -->
+
+        <div class="card">
+
+            <div class="icon">
+                ◷
+            </div>
+
+            <h2>
+                Smart Cycle Tracking
+            </h2>
+
+            <p>
+                Track your period dates, cycle length,
+                flow intensity and symptoms. AuraCycle
+                helps you understand your cycle patterns
+                over time.
+            </p>
+
+            <button onclick="showFeature('Cycle Tracking')">
+                Learn More
+            </button>
+
+        </div>
+
+
+        <!-- FEATURE 2 -->
+
+        <div class="card">
+
+            <div class="icon">
+                ✦
+            </div>
+
+            <h2>
+                PCOD Risk Prediction
+            </h2>
+
+            <p>
+                Our future AI module can analyse cycle
+                and symptom data and provide a
+                personalised risk indication.
+            </p>
+
+            <button onclick="showFeature('PCOD Risk Prediction')">
+                Learn More
+            </button>
+
+        </div>
+
+
+        <!-- FEATURE 3 -->
+
+        <div class="card">
+
+            <div class="icon">
+                ♡
+            </div>
+
+            <h2>
+                Personalised Insights
+            </h2>
+
+            <p>
+                Discover patterns in your cycle and
+                symptoms and receive personalised
+                information based on your recorded data.
+            </p>
+
+            <button onclick="showFeature('Personalised Insights')">
+                Learn More
+            </button>
+
+        </div>
+
+
+        <!-- FEATURE 4 -->
+
+        <div class="card">
+
+            <div class="icon">
+                ✚
+            </div>
+
+            <h2>
+                Symptom Tracking
+            </h2>
+
+            <p>
+                Record symptoms such as cramps,
+                acne, mood changes, fatigue and
+                other cycle-related observations.
+            </p>
+
+            <button onclick="showFeature('Symptom Tracking')">
+                Learn More
+            </button>
+
+        </div>
+
+
+        <!-- FEATURE 5 -->
+
+        <div class="card">
+
+            <div class="icon">
+                ✦
+            </div>
+
+            <h2>
+                Aura AI Assistant
+            </h2>
+
+            <p>
+                Ask questions about your cycle and
+                receive general health information
+                through the Aura AI interface.
+            </p>
+
+            <button onclick="showFeature('Aura AI')">
+                Learn More
+            </button>
+
+        </div>
+
+
+        <!-- FEATURE 6 -->
+
+        <div class="card">
+
+            <div class="icon">
+                ♡
+            </div>
+
+            <h2>
+                Doctor Connect
+            </h2>
+
+            <p>
+                The platform can provide a pathway
+                for users to find healthcare professionals
+                when additional support is needed.
+            </p>
+
+            <button onclick="showFeature('Doctor Connect')">
+                Learn More
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        function showFeature(feature) {
+
+            alert(
+                "💗 AuraCycle Feature\n\n" +
+                feature +
+                "\n\n" +
+                "This feature will be connected with the backend in the next phase."
+            );
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
